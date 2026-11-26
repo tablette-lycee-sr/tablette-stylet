@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#20242b">
+  <title>Atelier d'annotation au stylet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>Atelier d'annotation</strong>
+      <span>Prototype autonome · HTML / CSS / JavaScript</span>
+    </div>
+    <div class="top-actions">
+      <label class="file-button" for="background-file">Ouvrir une copie</label>
+      <input id="background-file" type="file" accept="image/*" hidden>
+      <button id="save-project">Sauvegarder le travail</button>
+      <label class="file-button secondary" for="project-file">Ouvrir un travail</label>
+      <input id="project-file" type="file" accept="application/json,.json" hidden>
+      <button id="export-pdf" class="primary">Exporter en PDF</button>
+    </div>
+  </header>
+
+  <main>
+    <nav class="toolbar" aria-label="Outils d'annotation">
+      <div class="tool-group">
+        <button class="tool active" data-tool="pen" aria-pressed="true" title="Stylo">✎ <span>Stylo</span></button>
+        <button class="tool" data-tool="highlighter" aria-pressed="false" title="Surligneur">▰ <span>Surligneur</span></button>
+        <button class="tool" data-tool="eraser" aria-pressed="false" title="Gomme">⌫ <span>Gomme</span></button>
+      </div>
+      <div class="tool-group colors" aria-label="Couleur du stylo">
+        <button class="swatch selected" data-color="#20242b" style="--swatch:#20242b" aria-label="Noir"></button>
+        <button class="swatch" data-color="#d62929" style="--swatch:#d62929" aria-label="Rouge"></button>
+        <button class="swatch" data-color="#1769c2" style="--swatch:#1769c2" aria-label="Bleu"></button>
+        <button class="swatch" data-color="#16834a" style="--swatch:#16834a" aria-label="Vert"></button>
+      </div>
+      <label class="setting">Épaisseur
+        <input id="width" type="range" min="1" max="12" value="3" step="0.5">
+        <output id="width-value">3</output>
+      </label>
+      <div class="tool-group">
+        <button id="undo" title="Annuler la dernière action">↶ <span>Annuler</span></button>
+        <button id="redo" title="Rétablir">↷ <span>Rétablir</span></button>
+        <button id="clear" title="Effacer toutes les annotations">Tout effacer</button>
+      </div>
+      <div class="tool-group view-tools">
+        <button id="zoom-out" title="Dézoomer">−</button>
+        <span class="zoom-label" id="zoom-label">100 %</span>
+        <button id="zoom-in" title="Zoomer">+</button>
+        <button id="fit" title="Ajuster à la fenêtre">Ajuster</button>
+      </div>
+    </nav>
+
+    <section class="workspace" aria-label="Zone de travail">
+      <div class="paper-wrap" id="paper-wrap">
+        <div class="paper" id="paper">
+          <div class="placeholder" id="placeholder">
+            <div class="placeholder-icon">＋</div>
+            <strong>Dépose une image de copie ici</strong>
+            <span>ou utilise « Ouvrir une copie »</span>
+            <small>Formats image : PNG, JPG, WEBP…</small>
+          </div>
+          <img id="background" alt="Document à annoter" draggable="false">
+          <canvas id="ink" aria-label="Surface d'annotation manuscrite"></canvas>
+        </div>
+      </div>
+    </section>
+    <footer class="statusbar">
+      <span id="status">Prêt · Stylet ou souris pour écrire ; doigt pour déplacer la page.</span>
+      <span id="stroke-count">0 trait</span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
